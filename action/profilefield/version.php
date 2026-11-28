@@ -26,10 +26,10 @@
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 $plugin->component = 'userdeleteaction_profilefield';
-$plugin->release = '1.0.0';
-$plugin->version = 2026072500;
+$plugin->release = '1.0.1';
+$plugin->version = 2026112800;
 $plugin->requires = 2024100700;
-$plugin->supported = [405, 502]; // X meta-supported-moodle{4.5 - 5.2} meta-supported-php{8.1 - 8.4}.
+$plugin->supported = [405, 503]; // X meta-supported-moodle{4.5 - 5.3} meta-supported-php{8.1 - 8.4}.
 $plugin->maturity = MATURITY_STABLE;
 $plugin->dependencies = [
     'tool_userautodelete' => 2026050500,

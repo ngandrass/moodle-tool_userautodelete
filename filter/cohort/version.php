@@ -27,10 +27,10 @@
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 $plugin->component = 'userdeletefilter_cohort';
-$plugin->release = '1.1.1';
-$plugin->version = 2026072600;
+$plugin->release = '1.1.2';
+$plugin->version = 2026112800;
 $plugin->requires = 2024100700;
-$plugin->supported = [405, 502]; // X meta-supported-moodle{4.5 - 5.2} meta-supported-php{8.1 - 8.4}.
+$plugin->supported = [405, 503]; // X meta-supported-moodle{4.5 - 5.3} meta-supported-php{8.1 - 8.4}.
 $plugin->maturity = MATURITY_STABLE;
 $plugin->dependencies = [
     'tool_userautodelete' => 2026072100,
