@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 2.6.0 (YYYYMMDDNN)
+
+- Ensure mails sent by this plugin are also delivered to suspended users
+  - By default, Moodle does not send any mails to suspended users. However, this is required for some workflows.
+
+
 ## Version 2.5.1 (2026101200)
 
 - Add a unified grace period for user process timeouts that is added to the steps delay

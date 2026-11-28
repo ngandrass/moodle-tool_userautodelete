@@ -228,8 +228,13 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
                 return false;
             }
 
+            // Core silently skips suspended users in email_to_user(). Lifecycle notifications must
+            // reach suspended users as well, so we pass an unsuspended in-memory copy of the user.
+            $recipientuser = clone $user;
+            $recipientuser->suspended = 0;
+
             return email_to_user(
-                user: $user,
+                user: $recipientuser,
                 from: get_admin(),
                 subject: $subject,
                 messagetext: $messagetext,
