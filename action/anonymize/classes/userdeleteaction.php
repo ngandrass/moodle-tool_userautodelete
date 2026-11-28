@@ -36,6 +36,83 @@ defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
  */
 class userdeleteaction extends \tool_userautodelete\userdeleteaction {
     /**
+     * Columns of the core user table that are intentionally kept unchanged
+     * during anonymization, because they do not contain personal data.
+     *
+     * Every column of the core user table must either be listed here or be
+     * part of get_anonymized_field_values(). This prevents new fields in the
+     * Moodle user table from being accidentally left unanonymized. This is
+     * enforced by a unit test.
+     *
+     * @var string[]
+     */
+    public const RETAINED_USER_FIELDS = [
+        'id',
+        'auth',
+        'confirmed',
+        'policyagreed',
+        'deleted',
+        'suspended',
+        'mnethostid',
+        'emailstop',
+        'lang',
+        'calendartype',
+        'theme',
+        'timezone',
+        'firstaccess',
+        'lastaccess',
+        'lastlogin',
+        'currentlogin',
+        'descriptionformat',
+        'mailformat',
+        'maildigest',
+        'maildisplay',
+        'autosubscribe',
+        'trackforums',
+        'timecreated',
+        'timemodified',
+        'trustbitmask',
+    ];
+
+    /**
+     * Returns the anonymized values for all personal data columns of the core
+     * user table.
+     *
+     * Columns that do not exist in the current Moodle version (e.g.,
+     * 'moodlenetprofile' on newer releases) are ignored by the DML layer.
+     *
+     * @param int $userid ID of the user to generate anonymized values for
+     * @return array Map of user table column names to their anonymized values
+     */
+    public static function get_anonymized_field_values(int $userid): array {
+        return [
+            'username' => "DELETED-USER-{$userid}",
+            'password' => AUTH_PASSWORD_NOT_CACHED,
+            'idnumber' => '',
+            'firstname' => 'DELETED',
+            'lastname' => 'DELETED',
+            'email' => "DELETED-USER-{$userid}@localhost",
+            'phone1' => '',
+            'phone2' => '',
+            'institution' => '',
+            'department' => '',
+            'address' => '',
+            'city' => '',
+            'country' => '',
+            'lastip' => '',
+            'secret' => '',
+            'picture' => 0,
+            'description' => '',
+            'imagealt' => '',
+            'lastnamephonetic' => '',
+            'firstnamephonetic' => '',
+            'middlename' => '',
+            'alternatename' => '',
+            'moodlenetprofile' => '',
+        ];
+    }
+
+    /**
      * Returns the name of this filter sub-plugin, e.g., 'suspend' for 'userdeleteaction_suspend'
      *
      * @return string The name of this filter sub-plugin
@@ -79,34 +156,13 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
         // We purposfully do not call user_update_user() here to circumvent any checks that might
         // prevent storing the anonymized values inside the user record. The side effects of
         // user_update_user() are replayed manually below instead. Writing directly into the user
-        // table without calling user_update_user() is desired for this use case.
-        $success = $DB->update_record('user', [
-            'id' => $process->userid,
-            'username' => "DELETED-USER-{$process->userid}",
-            'password' => AUTH_PASSWORD_NOT_CACHED,
-            'idnumber' => '',
-            'firstname' => 'DELETED',
-            'lastname' => 'DELETED',
-            'email' => "DELETED-USER-{$process->userid}@localhost",
-            'phone1' => '',
-            'phone2' => '',
-            'institution' => '',
-            'department' => '',
-            'address' => '',
-            'city' => '',
-            'country' => '',
-            'lastip' => '',
-            'secret' => '',
-            'picture' => 0,
-            'description' => '',
-            'imagealt' => '',
-            'lastnamephonetic' => '',
-            'firstnamephonetic' => '',
-            'middlename' => '',
-            'alternatename' => '',
-            'moodlenetprofile' => '',
-            'timemodified' => time(),
-        ]);
+        // table without calling user_update_user() is desired for this use case. The set of
+        // anonymized columns is guarded by a unit test that fails as soon as the core user table
+        // gains a column that is not classified in this class.
+        $success = $DB->update_record(
+            'user',
+            ['id' => $process->userid, 'timemodified' => time()] + self::get_anonymized_field_values($process->userid)
+        );
         if (!$success) {
             return false;
         }

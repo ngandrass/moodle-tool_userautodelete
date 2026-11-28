@@ -4,6 +4,7 @@
 
 - Ensure mails sent by this plugin are also delivered to suspended users
   - By default, Moodle does not send any mails to suspended users. However, this is required for some workflows.
+- Create a safeguard for the anonymization action to catch future fields in Moodles user table that are not yet explicitly handled.
 
 
 ## Version 2.5.1 (2026101200)

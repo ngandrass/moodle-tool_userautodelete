@@ -66,19 +66,25 @@ final class userdeleteaction_test extends \tool_userautodelete\userdeleteaction_
 
         // Create a user that carries identifiable data in every anonymized field.
         $user = $this->getDataGenerator()->create_user([
-            'firstname'   => 'John',
-            'lastname'    => 'Doe',
-            'email'       => 'john.doe@example.com',
-            'phone1'      => '+1234567890',
-            'phone2'      => '+9876543210',
+            'idnumber' => 'ID-12345',
+            'firstname' => 'John',
+            'lastname' => 'Doe',
+            'middlename' => 'Michael',
+            'alternatename' => 'Johnny',
+            'firstnamephonetic' => 'Jon',
+            'lastnamephonetic' => 'Doh',
+            'email' => 'john.doe@example.com',
+            'phone1' => '+1234567890',
+            'phone2' => '+9876543210',
             'institution' => 'My Corp',
-            'department'  => 'Engineering',
-            'address'     => '1 Main Street',
-            'city'        => 'Berlin',
-            'country'     => 'DE',
-            'lastip'      => '192.168.1.1',
+            'department' => 'Engineering',
+            'address' => '1 Main Street',
+            'city' => 'Berlin',
+            'country' => 'DE',
+            'lastip' => '192.168.1.1',
+            'secret' => 'mysecret',
             'description' => 'Personal bio text',
-            'imagealt'    => 'Profile image alt text',
+            'imagealt' => 'Profile image alt text',
         ]);
 
         $step = $this->create_step();
@@ -91,32 +97,42 @@ final class userdeleteaction_test extends \tool_userautodelete\userdeleteaction_
 
         // Reload the user record and verify every PII field has been anonymized.
         $anonymized = $DB->get_record('user', ['id' => $user->id], '*', MUST_EXIST);
+        $columns = $DB->get_columns('user', false);
+        foreach (userdeleteaction::get_anonymized_field_values((int) $user->id) as $field => $expected) {
+            if (!array_key_exists($field, $columns)) {
+                continue;
+            }
+            $this->assertEquals($expected, $anonymized->{$field}, "User field '{$field}' must be anonymized");
+        }
+    }
 
-        $this->assertSame(
-            "DELETED-USER-{$user->id}",
-            $anonymized->username,
-            'Username must be set to DELETED-USER-{id}'
+    /**
+     * Tests that every column of the core user table is either anonymized or
+     * explicitly retained. This guards against new personal data columns being
+     * added by future Moodle releases that would otherwise survive anonymization.
+     *
+     * @covers \userdeleteaction_anonymize\userdeleteaction
+     *
+     * @return void
+     * @throws \dml_exception
+     */
+    public function test_all_user_columns_are_classified(): void {
+        global $DB;
+
+        $anonymized = array_keys(userdeleteaction::get_anonymized_field_values(1));
+        $retained = userdeleteaction::RETAINED_USER_FIELDS;
+
+        $this->assertEmpty(
+            array_intersect($anonymized, $retained),
+            'User fields must not be both anonymized and retained'
         );
-        $this->assertSame(AUTH_PASSWORD_NOT_CACHED, $anonymized->password, 'Password hash must be cleared');
-        $this->assertSame('', $anonymized->idnumber, 'ID number must be cleared');
-        $this->assertSame('DELETED', $anonymized->firstname, 'First name must be anonymized to DELETED');
-        $this->assertSame('DELETED', $anonymized->lastname, 'Last name must be anonymized to DELETED');
-        $this->assertSame(
-            "DELETED-USER-{$user->id}@localhost",
-            $anonymized->email,
-            'Email must be set to DELETED-USER-{id}@localhost'
+
+        $unclassified = array_diff(array_keys($DB->get_columns('user', false)), $anonymized, $retained);
+        $this->assertEmpty(
+            $unclassified,
+            'New core user column(s) "' . implode('", "', $unclassified) . '" must either be anonymized or ' .
+            'explicitly retained by the anonymize action'
         );
-        $this->assertSame('', $anonymized->phone1, 'Phone1 must be cleared');
-        $this->assertSame('', $anonymized->phone2, 'Phone2 must be cleared');
-        $this->assertSame('', $anonymized->institution, 'Institution must be cleared');
-        $this->assertSame('', $anonymized->department, 'Department must be cleared');
-        $this->assertSame('', $anonymized->address, 'Address must be cleared');
-        $this->assertSame('', $anonymized->city, 'City must be cleared');
-        $this->assertSame('', $anonymized->country, 'Country must be cleared');
-        $this->assertSame('', $anonymized->lastip, 'Last IP must be cleared');
-        $this->assertSame('', $anonymized->description, 'Description must be cleared');
-        $this->assertSame('', $anonymized->imagealt, 'Image alt text must be cleared');
-        $this->assertSame(0, (int) $anonymized->picture, 'Profile picture flag must be reset to 0');
     }
 
     /**
