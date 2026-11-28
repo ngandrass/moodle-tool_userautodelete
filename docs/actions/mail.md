@@ -52,7 +52,8 @@ The following variables are available:
 !!! setting "Recipient"
     Determines who receives the email. The following options are available:
 
-    - **User** – the email is delivered to the user referenced by the workflow process.
+    - **User** – the email is delivered to the user referenced by the workflow process. Emails are also delivered to
+      suspended users.
     - **Site administrators** – the email is delivered to every Moodle site administrator.
     - **Custom address** – the email is delivered to the address configured in the _"Custom recipient address"_ field.
 
