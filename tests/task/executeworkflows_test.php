@@ -24,7 +24,6 @@
 
 namespace tool_userautodelete\task;
 
-
 /**
  * Tests for the logger class
  */

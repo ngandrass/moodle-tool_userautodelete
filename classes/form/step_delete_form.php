@@ -38,8 +38,9 @@ class step_delete_form extends \moodleform {
     /**
      * Form definition.
      *
-     * @throws \dml_exception
      * @throws \coding_exception
+     * @throws \dml_exception
+     * @throws \moodle_exception
      */
     public function definition() {
         global $OUTPUT;

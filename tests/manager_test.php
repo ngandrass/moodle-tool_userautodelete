@@ -27,7 +27,6 @@ namespace tool_userautodelete;
 use tool_userautodelete\local\type\db_table;
 use tool_userautodelete\local\type\process_state;
 
-
 /**
  * Tests for the manager class
  */

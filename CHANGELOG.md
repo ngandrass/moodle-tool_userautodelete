@@ -6,6 +6,7 @@
   - By default, Moodle does not send any mails to suspended users. However, this is required for some workflows.
 - Create a safeguard for the anonymization action to catch future fields in Moodles user table that are not yet explicitly handled
 - Prevent filter SQL clause combination logic from breaking PostgreSQL specific type casting syntax in specific edge cases
+- Adhere to recent Moodle coding style v3.9
 
 
 ## Version 2.5.1 (2026101200)

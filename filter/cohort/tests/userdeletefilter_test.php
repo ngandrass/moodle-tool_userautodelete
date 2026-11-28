@@ -321,6 +321,7 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \dml_exception
      */
     public function test_get_available_cohorts_returns_expected_labels(): void {
         $this->resetAfterTest();
@@ -339,6 +340,8 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \coding_exception
+     * @throws \dml_exception
      */
     public function test_get_cohorts_by_ids_returns_expected_labels(): void {
         $this->resetAfterTest();
@@ -359,6 +362,8 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \coding_exception
+     * @throws \dml_exception
      */
     public function test_get_cohorts_by_ids_returns_empty_array_for_empty_input(): void {
         $this->resetAfterTest();
@@ -373,6 +378,8 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \coding_exception
+     * @throws \dml_exception
      */
     public function test_get_cohorts_by_ids_omits_nonexistent_ids(): void {
         $this->resetAfterTest();
@@ -387,6 +394,7 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \dml_exception
      */
     public function test_get_cohorts_returns_all_when_no_query(): void {
         $this->resetAfterTest();
@@ -406,6 +414,7 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \dml_exception
      */
     public function test_get_cohorts_filters_by_name(): void {
         $this->resetAfterTest();
@@ -427,6 +436,7 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \dml_exception
      */
     public function test_get_cohorts_filters_by_idnumber(): void {
         $this->resetAfterTest();
@@ -448,6 +458,7 @@ final class userdeletefilter_test extends \tool_userautodelete\userdeletefilter_
      * @covers \userdeletefilter_cohort\userdeletefilter
      *
      * @return void
+     * @throws \dml_exception
      */
     public function test_get_cohorts_respects_limitnum(): void {
         $this->resetAfterTest();

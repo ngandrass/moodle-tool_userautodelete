@@ -25,9 +25,8 @@
 
 namespace tool_userautodelete\task;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * Scheduled task that executes all active workflows, thereby checking users for
@@ -50,6 +49,7 @@ class executeworkflows extends \core\task\scheduled_task {
      *
      * @throws \coding_exception
      * @throws \dml_exception
+     * @throws \moodle_exception
      */
     public function execute() {
         $manager = new \tool_userautodelete\manager();

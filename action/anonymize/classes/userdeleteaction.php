@@ -148,6 +148,7 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
      *
      * @param process $process The user deletion process to execute this action for
      * @return bool True if the action was executed successfully, false otherwise
+     * @throws \coding_exception
      * @throws \dml_exception
      */
     public function execute(process $process): bool {

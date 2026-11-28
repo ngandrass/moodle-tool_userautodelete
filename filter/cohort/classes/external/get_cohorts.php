@@ -32,9 +32,8 @@ use core_external\external_value;
 use core_external\restricted_context_exception;
 use userdeletefilter_cohort\userdeletefilter;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * External function that searches cohorts by name or ID number for AJAX autocomplete.

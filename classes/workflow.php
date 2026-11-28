@@ -30,9 +30,8 @@ use tool_userautodelete\local\type\process_state;
 use tool_userautodelete\local\type\sort_move_direction;
 use userdeleteaction_mail\local\type\recipient;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * Workflows are a series of steps that users can go through. Each step is made

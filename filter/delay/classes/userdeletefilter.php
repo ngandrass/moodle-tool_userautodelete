@@ -126,6 +126,7 @@ class userdeletefilter extends \tool_userautodelete\userdeletefilter {
      * defines and exposes.
      *
      * @return instance_setting_descriptor[] An array of setting descriptors
+     * @throws \coding_exception
      */
     #[\Override]
     public static function instance_setting_descriptors(): array {

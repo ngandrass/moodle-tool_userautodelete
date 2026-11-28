@@ -32,7 +32,6 @@ namespace tool_userautodelete;
 use tool_userautodelete\local\type\db_table;
 use tool_userautodelete\local\type\process_state;
 
-
 /**
  * End-to-end scenario tests covering the full lastaccess-driven user lifecycle
  * across multiple users and multiple manager/cleanup runs.

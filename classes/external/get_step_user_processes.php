@@ -33,9 +33,8 @@ use tool_userautodelete\local\type\process_state;
 use tool_userautodelete\process;
 use tool_userautodelete\step;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * External function that exposes user process metadata for a given workflow step.

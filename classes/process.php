@@ -26,12 +26,9 @@ namespace tool_userautodelete;
 
 use tool_userautodelete\local\type\db_table;
 use tool_userautodelete\local\type\process_state;
-use tool_userautodelete\local\type\sort_move_direction;
-use tool_userautodelete\local\type\userfilter_clause;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * A process that represents the state of a single user within a given workflow
@@ -434,7 +431,9 @@ class process {
      * Aborts this user process.
      *
      * @return void
+     * @throws \coding_exception
      * @throws \dml_exception
+     * @throws \dml_transaction_exception
      */
     public function abort(): void {
         self::abort_multiple([$this->id]);

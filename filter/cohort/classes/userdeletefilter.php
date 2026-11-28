@@ -70,6 +70,7 @@ class userdeletefilter extends \tool_userautodelete\userdeletefilter {
      * Returns a descriptive string of this filter instance's settings to be shown in the UI.
      *
      * @return string A descriptive string of this filter instance's settings to be shown in the UI
+     * @throws \coding_exception
      * @throws \dml_exception
      */
     public function get_instance_details(): string {

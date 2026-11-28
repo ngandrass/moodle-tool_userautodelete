@@ -23,7 +23,7 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 /**
@@ -31,8 +31,10 @@ defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
  *
  * @param int $oldversion
  * @return bool
+ * @throws coding_exception
  * @throws dml_exception
  * @throws downgrade_exception
+ * @throws moodle_exception
  * @throws upgrade_exception
  */
 function xmldb_userdeleteaction_mail_upgrade($oldversion) {

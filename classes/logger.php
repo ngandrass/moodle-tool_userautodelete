@@ -27,9 +27,8 @@ namespace tool_userautodelete;
 use core\exception\coding_exception;
 use tool_userautodelete\local\type\db_table;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * Handles logging

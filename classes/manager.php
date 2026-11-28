@@ -24,9 +24,8 @@
 
 namespace tool_userautodelete;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * Manages the user notification and deletion workflow

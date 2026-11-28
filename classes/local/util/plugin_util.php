@@ -24,10 +24,8 @@
 
 namespace tool_userautodelete\local\util;
 
-
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * Utility functions for working with subplugins

@@ -28,9 +28,8 @@ use tool_userautodelete\local\type\db_table;
 use tool_userautodelete\local\type\sort_move_direction;
 use tool_userautodelete\local\type\userfilter_clause;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 /**
  * A single step that is part of a workflow.

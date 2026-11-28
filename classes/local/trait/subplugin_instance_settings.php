@@ -199,6 +199,8 @@ trait subplugin_instance_settings {
      * @param array $overrides An associative array of setting key-value pairs
      * to set instead of the default value
      * @return void
+     * @throws \coding_exception
+     * @throws \dml_exception
      * @throws \dml_transaction_exception
      */
     public function load_default_instance_settings(array $overrides = []): void {

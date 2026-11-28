@@ -197,7 +197,8 @@ final class userdeleteaction_test extends \advanced_testcase {
         try {
             userdeleteaction::create_instance($step, 'does_not_exist');
             $this->fail('Expected moodle_exception for invalid action plugin name');
-        } catch (\moodle_exception $e) { // phpcs:ignore
+            // phpcs:ignore
+        } catch (\moodle_exception $e) {
         }
 
         $this->assertSame(

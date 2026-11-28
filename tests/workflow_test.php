@@ -459,7 +459,8 @@ final class workflow_test extends \advanced_testcase {
         try {
             $workflow->load_default_workflow();
             $this->fail('Expected moodle_exception when loading default workflow without force');
-        } catch (\moodle_exception $e) { // phpcs:ignore
+            // phpcs:ignore
+        } catch (\moodle_exception $e) {
         }
 
         $workflow->load_default_workflow(true);

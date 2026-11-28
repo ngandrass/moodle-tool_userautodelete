@@ -32,14 +32,13 @@ use tool_userautodelete\step;
 use tool_userautodelete\userdeleteaction;
 use tool_userautodelete\workflow;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 // @codeCoverageIgnoreStart
 global $CFG;
 require_once($CFG->libdir . '/tablelib.php');
 // @codeCoverageIgnoreEnd
-
 
 /**
  * Table renderer for the action log

@@ -23,10 +23,8 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
-
 
 if ($hassiteconfig) {
     $category = new admin_category('tool_userautodelete', new lang_string('pluginname', 'tool_userautodelete'));

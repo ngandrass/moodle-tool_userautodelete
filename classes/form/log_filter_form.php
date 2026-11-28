@@ -26,7 +26,7 @@ namespace tool_userautodelete\form;
 
 use tool_userautodelete\workflow;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 // @codeCoverageIgnoreStart

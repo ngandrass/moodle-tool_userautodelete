@@ -32,7 +32,7 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use tool_userautodelete\local\type\db_table;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 /**

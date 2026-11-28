@@ -29,7 +29,7 @@ use tool_userautodelete\userdeleteaction;
 use tool_userautodelete\userdeletefilter;
 use tool_userautodelete\workflow;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 /**

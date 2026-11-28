@@ -30,7 +30,7 @@ use tool_userautodelete\local\type\db_table;
 use tool_userautodelete\local\type\process_state;
 use tool_userautodelete\workflow;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 // @codeCoverageIgnoreStart

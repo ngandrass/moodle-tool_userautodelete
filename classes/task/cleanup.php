@@ -25,7 +25,7 @@
 
 namespace tool_userautodelete\task;
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
 
@@ -50,6 +50,8 @@ class cleanup extends \core\task\scheduled_task {
      *
      * @throws \coding_exception
      * @throws \dml_exception
+     * @throws \dml_transaction_exception
+     * @throws \moodle_exception
      */
     public function execute() {
         $manager = new \tool_userautodelete\manager();

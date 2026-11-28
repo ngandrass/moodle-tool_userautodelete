@@ -27,6 +27,8 @@
 namespace userdeleteaction_badge;
 
 // phpcs:ignore
+use core_badges\badge;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/../../../tests/userdeleteaction_testcase.php');
@@ -56,7 +58,9 @@ final class userdeleteaction_test extends \tool_userautodelete\userdeleteaction_
      * the user context.
      *
      * @param \stdClass $user The user to award the badge to
-     * @return \core_badges\badge The awarded badge
+     * @return badge The awarded badge
+     * @throws \file_exception
+     * @throws \stored_file_creation_exception
      */
     private function award_badge(\stdClass $user): \core_badges\badge {
         global $CFG;
