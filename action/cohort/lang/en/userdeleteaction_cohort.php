@@ -26,13 +26,13 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
-$string['pluginname'] = 'Cohort Membership';
-$string['privacy:metadata'] = 'This plugin does not store any personal data.';
 $string['details_mode_add'] = 'Add to:';
 $string['details_mode_remove'] = 'Remove from:';
+$string['pluginname'] = 'Cohort Membership';
+$string['privacy:metadata'] = 'This plugin does not store any personal data.';
 $string['setting_cohortids'] = 'Cohorts';
 $string['setting_cohortids_help'] = 'Select one or more cohorts that users will be added to or removed from.';
 $string['setting_mode'] = 'Mode';
-$string['setting_mode_help'] = 'Select whether users should be added to or removed from the selected cohorts.';
 $string['setting_mode_add'] = 'Add users to cohort(s)';
+$string['setting_mode_help'] = 'Select whether users should be added to or removed from the selected cohorts.';
 $string['setting_mode_remove'] = 'Remove users from cohort(s)';

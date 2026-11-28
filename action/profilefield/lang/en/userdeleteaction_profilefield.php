@@ -26,18 +26,18 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['error_field_not_found'] = 'The selected profile field could not be found. It may have been deleted.';
+$string['error_invalid_country_code'] = 'The value must be a valid ISO 3166-1 alpha-2 country code (e.g. DE, US, GB).';
+$string['field_std_city'] = 'City / Town';
+$string['field_std_country'] = 'Country';
+$string['field_std_department'] = 'Department';
+$string['field_std_firstname'] = 'First name';
+$string['field_std_idnumber'] = 'ID number';
+$string['field_std_institution'] = 'Institution';
+$string['field_std_lastname'] = 'Last name';
 $string['pluginname'] = 'Set Profile Field';
 $string['privacy:metadata'] = 'This plugin does not store any personal data.';
 $string['setting_field'] = 'Profile field';
 $string['setting_field_help'] = 'Select the user profile field whose value should be set by this action.';
 $string['setting_value'] = 'Value';
 $string['setting_value_help'] = 'Enter the value to set the profile field to. Leave empty to clear the field.';
-$string['field_std_firstname'] = 'First name';
-$string['field_std_lastname'] = 'Last name';
-$string['field_std_idnumber'] = 'ID number';
-$string['field_std_department'] = 'Department';
-$string['field_std_institution'] = 'Institution';
-$string['field_std_city'] = 'City / Town';
-$string['field_std_country'] = 'Country';
-$string['error_field_not_found'] = 'The selected profile field could not be found. It may have been deleted.';
-$string['error_invalid_country_code'] = 'The value must be a valid ISO 3166-1 alpha-2 country code (e.g. DE, US, GB).';

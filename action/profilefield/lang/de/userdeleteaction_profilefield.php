@@ -26,7 +26,6 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
-$string['pluginname'] = 'Profilfeld setzen';
 $string['error_field_not_found'] = 'Das ausgewählte Profilfeld wurde nicht gefunden. Möglicherweise wurde es gelöscht.';
 $string['error_invalid_country_code'] = 'Der Wert muss ein gültiger ISO 3166-1 alpha-2 Ländercode sein (z.B. DE, US, GB).';
 $string['field_std_city'] = 'Ort';
@@ -36,6 +35,7 @@ $string['field_std_firstname'] = 'Vorname';
 $string['field_std_idnumber'] = 'ID-Nummer';
 $string['field_std_institution'] = 'Institution';
 $string['field_std_lastname'] = 'Nachname';
+$string['pluginname'] = 'Profilfeld setzen';
 $string['privacy:metadata'] = 'Dieses Plugin speichert keine personenbezogenen Daten.';
 $string['setting_field'] = 'Profilfeld';
 $string['setting_field_help'] = 'Wählen Sie das Nutzerprofilfeld aus, dessen Wert durch diese Aktion gesetzt werden soll.';

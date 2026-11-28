@@ -26,39 +26,31 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['error_field_not_found'] = 'The selected profile field could not be found. It may have been deleted.';
+$string['error_value_required'] = 'A comparison value is required for the selected match mode.';
+$string['field_std_alternatename'] = 'Nickname';
+$string['field_std_city'] = 'City / Town';
+$string['field_std_country'] = 'Country';
+$string['field_std_department'] = 'Department';
+$string['field_std_email'] = 'Email address';
+$string['field_std_firstname'] = 'First name';
+$string['field_std_fullname'] = 'Full name';
+$string['field_std_idnumber'] = 'ID number';
+$string['field_std_institution'] = 'Institution';
+$string['field_std_lastname'] = 'Last name';
+$string['matchmode_contains'] = 'contains';
+$string['matchmode_empty'] = 'is empty';
+$string['matchmode_ends_with'] = 'ends with';
+$string['matchmode_equals'] = 'is equal to';
+$string['matchmode_not_contains'] = 'does not contain';
+$string['matchmode_not_empty'] = 'is not empty';
+$string['matchmode_not_equals'] = 'is not equal to';
+$string['matchmode_starts_with'] = 'starts with';
 $string['pluginname'] = 'Profile field';
 $string['privacy:metadata'] = 'This plugin does not store any personal data.';
-
-// Settings.
 $string['setting_field'] = 'Profile field';
 $string['setting_field_help'] = 'Select the user profile field whose value should be checked by this filter.';
 $string['setting_matchmode'] = 'Match mode';
 $string['setting_matchmode_help'] = 'Select how the profile field value should be compared against the value below.';
 $string['setting_value'] = 'Comparison value';
 $string['setting_value_help'] = 'Enter the value to compare the profile field against. Not used for the "Is empty" and "Is not empty" match modes.';
-
-// Match modes.
-$string['matchmode_contains'] = 'contains';
-$string['matchmode_not_contains'] = 'does not contain';
-$string['matchmode_equals'] = 'is equal to';
-$string['matchmode_not_equals'] = 'is not equal to';
-$string['matchmode_starts_with'] = 'starts with';
-$string['matchmode_ends_with'] = 'ends with';
-$string['matchmode_empty'] = 'is empty';
-$string['matchmode_not_empty'] = 'is not empty';
-
-// Standard field labels.
-$string['field_std_fullname'] = 'Full name';
-$string['field_std_firstname'] = 'First name';
-$string['field_std_lastname'] = 'Last name';
-$string['field_std_alternatename'] = 'Nickname';
-$string['field_std_idnumber'] = 'ID number';
-$string['field_std_email'] = 'Email address';
-$string['field_std_department'] = 'Department';
-$string['field_std_institution'] = 'Institution';
-$string['field_std_city'] = 'City / Town';
-$string['field_std_country'] = 'Country';
-
-// Error messages.
-$string['error_value_required'] = 'A comparison value is required for the selected match mode.';
-$string['error_field_not_found'] = 'The selected profile field could not be found. It may have been deleted.';
