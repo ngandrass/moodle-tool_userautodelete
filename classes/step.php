@@ -557,18 +557,31 @@ class step {
         foreach ($this->get_filters() as $filter) {
             $clause = $filter->user_records_filter_clause();
 
-            // Prefix query parameters with filter ID to prevent name collisions.
-            $clausesql = $clause->sql;
+            // Prefix parameter keys with the filter ID to prevent name collisions between filters.
+            $paramprefix = "f{$filter->id}";
             foreach ($clause->params as $paramname => $paramvalue) {
-                $newparamname = "f{$filter->id}{$paramname}";
-                $clausesql = preg_replace(
-                    '/(.*:)' . preg_quote($paramname, '/') . '(\W.*)/U', // Note the 'U' for making .* ungreedy!
-                    '$1' . preg_quote($newparamname, '/') . '$2',
-                    $clausesql . ' '  // Append space to ensure regex detects parameters at string end.
-                );
-
-                $filterparams[$newparamname] = $paramvalue;
+                $filterparams[$paramprefix . $paramname] = $paramvalue;
             }
+
+            // Rename all placeholders within the SQL in a single pass. Each placeholder is renamed exactly once, based
+            // on its full name, to prevent cascading renames. The first capture group holds the placeholder name
+            // without the leading colon. This uses the same placeholder grammar as the Moodle DML layer (see
+            // moodle_database::fix_sql_params()) to ensure that exactly the placeholders are detected that will be
+            // bound later on. Double colons (e.g., PostgreSQL type casts '::text') are excluded via negative lookbehind.
+            $clausesql = preg_replace_callback(
+                '/(?<!:):([a-z][a-z0-9_]*)/',
+                function (array $match) use ($clause, $filter, $paramprefix): string {
+                    if (!array_key_exists($match[1], $clause->params)) {
+                        throw new \coding_exception(
+                            "Filter '{$filter::get_plugin_name()}' (ID: {$filter->id}) uses SQL placeholder " .
+                            "':{$match[1]}' without providing a value for it."
+                        );
+                    }
+
+                    return ':' . $paramprefix . $match[1];
+                },
+                $clause->sql
+            );
 
             $filtersqls[] = "({$clausesql})";
         }
