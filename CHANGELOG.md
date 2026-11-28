@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 2.6.0 (YYYYMMDDNN)
+## Version 2.6.0 (2026112800)
 
 - Ensure mails sent by this plugin are also delivered to suspended users
   - By default, Moodle does not send any mails to suspended users. However, this is required for some workflows.
