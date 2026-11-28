@@ -35,6 +35,43 @@ use tool_userautodelete\local\type\userfilter_clause;
  */
 final class step_test extends \advanced_testcase {
     /**
+     * Injects a filter test double, that returns the given user filter clause,
+     * directly into the given step to avoid database-backed filter loading.
+     *
+     * @param step $step Step to inject the filter test double into
+     * @param userfilter_clause $clause User filter clause to be returned by the filter test double
+     * @return userdeletefilter The injected filter test double (ID: 12345)
+     * @throws \ReflectionException
+     */
+    private function inject_filter_double(step $step, userfilter_clause $clause): userdeletefilter {
+        $filter = new class ($step->id, $clause) extends userdeletefilter {
+            // phpcs:disable moodle.Commenting.MissingDocblock.MissingTestcaseMethodDescription
+            // phpcs:disable moodle.Commenting.VariableComment.Missing
+            public function __construct(int $stepid, private readonly userfilter_clause $clause) {
+                parent::__construct(12345, $stepid);
+            }
+
+            public static function get_plugin_name(): string {
+                return 'step_test_filter_double';
+            }
+
+            public function user_records_filter_clause(): userfilter_clause {
+                return $this->clause;
+            }
+
+            public static function instance_setting_descriptors(): array {
+                return [];
+            }
+            // phpcs:enable
+        };
+
+        $reflectionproperty = new \ReflectionProperty($step, 'filters');
+        $reflectionproperty->setValue($step, [$filter]);
+
+        return $filter;
+    }
+
+    /**
      * Tests creation, retrieval, and deletion of a step
      *
      * @covers \tool_userautodelete\step
@@ -340,32 +377,10 @@ final class step_test extends \advanced_testcase {
         $step = step::create(workflow: $workflow, title: 'Filter step', description: '');
 
         // Create a test filter with a user filter clause that contains the same parameter multiple times.
-        $filter = new class ($step->id) extends userdeletefilter {
-            // phpcs:disable moodle.Commenting.MissingDocblock.MissingTestcaseMethodDescription
-            public function __construct(int $stepid) {
-                parent::__construct(12345, $stepid);
-            }
-
-            public static function get_plugin_name(): string {
-                return 'step_test_filter_double';
-            }
-
-            public function user_records_filter_clause(): userfilter_clause {
-                return new userfilter_clause(
-                    '(u.username = :needle OR u.idnumber = :needle)',
-                    ['needle' => 'abc']
-                );
-            }
-
-            public static function instance_setting_descriptors(): array {
-                return [];
-            }
-            // phpcs:enable
-        };
-
-        // Inject test double directly to avoid database-backed filter loading.
-        $reflectionproperty = new \ReflectionProperty($step, 'filters');
-        $reflectionproperty->setValue($step, [$filter]);
+        $filter = $this->inject_filter_double($step, new userfilter_clause(
+            '(u.username = :needle OR u.idnumber = :needle)',
+            ['needle' => 'abc']
+        ));
 
         // Generate user filter clause and assert that all parameter occurences were properly prefixed.
         $clause = $step->generate_user_filter_clause();
@@ -378,6 +393,97 @@ final class step_test extends \advanced_testcase {
         );
         $this->assertStringNotContainsString(':needle', $clause->sql, 'Original placeholder should not remain in SQL');
         $this->assertSame(['f12345needle' => 'abc'], $clause->params, 'Renamed parameter map is incorrect');
+    }
+
+    /**
+     * Tests that SQL placeholders are renamed correctly in edge cases that are
+     * prone to errors when rewriting SQL strings.
+     *
+     * @covers       \tool_userautodelete\step
+     * @dataProvider generate_user_filter_clause_placeholder_rewriting_dataprovider
+     *
+     * @param string $sql SQL clause returned by the filter
+     * @param array $params Parameters returned by the filter
+     * @param string $expectedsql Expected SQL clause after placeholder renaming
+     * @param array $expectedparams Expected parameters after placeholder renaming
+     * @return void
+     * @throws \ReflectionException
+     * @throws \coding_exception
+     * @throws \moodle_exception
+     */
+    public function test_generate_user_filter_clause_placeholder_rewriting(
+        string $sql,
+        array $params,
+        string $expectedsql,
+        array $expectedparams
+    ): void {
+        $this->resetAfterTest();
+
+        $workflow = workflow::create('Test Workflow', 'Description');
+        $step = step::create(workflow: $workflow, title: 'Filter step', description: '');
+        $this->inject_filter_double($step, new userfilter_clause($sql, $params));
+
+        $clause = $step->generate_user_filter_clause();
+
+        $this->assertStringStartsWith("({$expectedsql}) AND ", $clause->sql, 'Placeholders were not renamed correctly');
+        $this->assertSame($expectedparams, $clause->params, 'Renamed parameter map is incorrect');
+    }
+
+    /**
+     * Data provider for test_generate_user_filter_clause_placeholder_rewriting()
+     *
+     * @return array[] Test data
+     */
+    public static function generate_user_filter_clause_placeholder_rewriting_dataprovider(): array {
+        return [
+            'Placeholder name is prefix of another placeholder name' => [
+                'sql' => 'u.id IN (:p1, :p10)',
+                'params' => ['p1' => 1, 'p10' => 2],
+                'expectedsql' => 'u.id IN (:f12345p1, :f12345p10)',
+                'expectedparams' => ['f12345p1' => 1, 'f12345p10' => 2],
+            ],
+            'Placeholder name equals renamed form of another placeholder' => [
+                'sql' => 'u.username = :a OR u.idnumber = :f12345a',
+                'params' => ['a' => 'x', 'f12345a' => 'y'],
+                'expectedsql' => 'u.username = :f12345a OR u.idnumber = :f12345f12345a',
+                'expectedparams' => ['f12345a' => 'x', 'f12345f12345a' => 'y'],
+            ],
+            'PostgreSQL type cast is left untouched' => [
+                'sql' => 'u.idnumber::text = :needle',
+                'params' => ['needle' => 'abc'],
+                'expectedsql' => 'u.idnumber::text = :f12345needle',
+                'expectedparams' => ['f12345needle' => 'abc'],
+            ],
+            'Placeholder at end of string' => [
+                'sql' => 'u.username = :needle',
+                'params' => ['needle' => 'abc'],
+                'expectedsql' => 'u.username = :f12345needle',
+                'expectedparams' => ['f12345needle' => 'abc'],
+            ],
+        ];
+    }
+
+    /**
+     * Tests that a filter clause that uses a placeholder without providing a
+     * value for it is rejected.
+     *
+     * @covers \tool_userautodelete\step
+     *
+     * @return void
+     * @throws \ReflectionException
+     * @throws \coding_exception
+     * @throws \moodle_exception
+     */
+    public function test_generate_user_filter_clause_throws_on_missing_parameter(): void {
+        $this->resetAfterTest();
+
+        $workflow = workflow::create('Test Workflow', 'Description');
+        $step = step::create(workflow: $workflow, title: 'Filter step', description: '');
+        $this->inject_filter_double($step, new userfilter_clause('u.username = :needle', []));
+
+        $this->expectException(\coding_exception::class);
+        $this->expectExceptionMessage(':needle');
+        $step->generate_user_filter_clause();
     }
 
     /**
