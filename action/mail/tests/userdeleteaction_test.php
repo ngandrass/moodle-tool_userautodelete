@@ -578,6 +578,47 @@ final class userdeleteaction_test extends \tool_userautodelete\userdeleteaction_
     }
 
     /**
+     * Tests that execute() with recipient set to 'user' also delivers the email
+     * to suspended users without changing their suspension state.
+     *
+     * @covers \userdeleteaction_mail\userdeleteaction
+     *
+     * @return void
+     * @throws \dml_exception
+     * @throws \moodle_exception
+     */
+    public function test_execute_with_recipient_user_sends_to_suspended_user(): void {
+        global $DB;
+        $this->resetAfterTest();
+
+        $user = $this->getDataGenerator()->create_user([
+            'email' => 'suspendeduser@example.com',
+            'suspended' => 1,
+        ]);
+        $step = $this->create_step();
+        $action = $this->create_action($step, [
+            'recipient' => recipient::USER->value,
+            'subject' => 'Test Subject',
+            'message' => 'Test message',
+        ]);
+        $process = $this->create_process((int) $user->id, $step);
+
+        $mailsink = $this->redirectEmails();
+        $result = $action->execute($process);
+        $mailsink->close();
+
+        $this->assertTrue($result, 'execute() must return true for suspended users.');
+        $messages = $mailsink->get_messages();
+        $this->assertCount(1, $messages, 'Exactly one email must be sent to the suspended user.');
+        $this->assertSame($user->email, $messages[0]->to, 'Email must be addressed to the suspended user.');
+        $this->assertEquals(
+            1,
+            $DB->get_field('user', 'suspended', ['id' => $user->id]),
+            'The user must remain suspended after the email was sent.'
+        );
+    }
+
+    /**
      * Tests that execute() with recipient set to 'admins' sends one email to
      * each site administrator.
      *
