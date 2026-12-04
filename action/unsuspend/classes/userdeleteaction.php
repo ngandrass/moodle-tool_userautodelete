@@ -85,6 +85,7 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
                 $user->timemodified = time();
 
                 if ($CFG->branch <= 502) {
+                    require_once("{$CFG->dirroot}/user/lib.php");
                     user_update_user($user, false);
                 } else {
                     \core\user::update_user($user, false);

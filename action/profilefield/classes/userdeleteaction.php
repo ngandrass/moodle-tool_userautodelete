@@ -173,6 +173,7 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
                 $fieldname = substr($field, strlen(self::PREFIX_STD));
 
                 if ($CFG->branch <= 502) {
+                    require_once("{$CFG->dirroot}/user/lib.php");
                     user_update_user((object)['id' => $process->userid, $fieldname => $value], false, false);
                 } else {
                     \core\user::update_user((object)['id' => $process->userid, $fieldname => $value], false, false);

@@ -87,6 +87,7 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
                 // Force logout.
                 \core\session\manager::destroy_user_sessions($user->id);
                 if ($CFG->branch <= 502) {
+                    require_once("{$CFG->dirroot}/user/lib.php");
                     user_update_user($user, false);
                 } else {
                     \core\user::update_user($user, false);
