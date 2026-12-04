@@ -200,18 +200,16 @@ class process {
             '    SUM(CASE WHEN p.state = :statefinished THEN 1 ELSE 0 END) AS finished, ' .
             '    SUM(CASE WHEN p.state = :stateaborted  THEN 1 ELSE 0 END) AS aborted ' .
             'FROM {' . db_table::WORKFLOW_STEP->value . '} s ' .
-            '    JOIN {' . db_table::WORKFLOW->value . '} w ON s.workflowid = w.id ' .
             '    LEFT JOIN {' . db_table::USER_PROCESS->value . '} p ON s.id = p.stepid ' .
-            'WHERE w.id = :workflowid ' .
-            'GROUP BY (s.id) ' .
+            'WHERE s.workflowid = :workflowid ' .
+            'GROUP BY s.id, s.sort ' .
             'ORDER BY s.sort ASC',
             [
                 'workflowid' => $workflowid,
                 'stateactive' => process_state::ACTIVE->value,
                 'statefinished' => process_state::FINISHED->value,
                 'stateaborted' => process_state::ABORTED->value,
-            ],
-            IGNORE_MISSING
+            ]
         );
 
         $res = [];
