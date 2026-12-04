@@ -67,7 +67,8 @@ final class dryrun_users_table_test extends \advanced_testcase {
 
         // Validate that key table headers and user row values are present.
         $this->assertStringContainsString(get_string('id', 'tool_userautodelete'), $html, 'ID header is missing');
-        $this->assertStringContainsString(get_string('user'), $html, 'User header is missing');
+        $this->assertStringContainsString(get_string('firstname'), $html, 'First name header is missing');
+        $this->assertStringContainsString(get_string('lastname'), $html, 'Last name header is missing');
         $this->assertStringContainsString(get_string('lastaccess'), $html, 'Last access header is missing');
         $this->assertStringContainsString(get_string('status'), $html, 'Status header is missing');
         $this->assertStringContainsString(get_string('type_auth', 'plugin'), $html, 'Auth header is missing');

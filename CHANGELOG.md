@@ -1,5 +1,11 @@
 # Changelog
 
+## Version X.Y.Z (YYYYMMDDNN)
+
+- Fix sorting errors on dry-run page for user account status column
+- Make users on dry-run table sortable by both first and last name
+
+
 ## Version 2.6.0 (2026112800)
 
 - Ensure mails sent by this plugin are also delivered to suspended users

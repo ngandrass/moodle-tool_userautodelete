@@ -57,7 +57,7 @@ class dryrun_users_table extends \table_sql {
         parent::__construct($uniqueid);
         $this->define_columns([
             'id',
-            'user',
+            'fullname',
             'lastaccess',
             'status',
             'auth',
@@ -85,17 +85,18 @@ class dryrun_users_table extends \table_sql {
         );
 
         $this->sortable(true, 'lastaccess', SORT_DESC);
+        $this->no_sorting('status');
         $this->collapsible(false);
     }
 
     /**
-     * Column renderer for the user column
+     * Column renderer for the fullname column
      *
      * @param \stdClass $values Values of the current row
      * @return string HTML code to be displayed
      * @throws moodle_exception
      */
-    public function col_user($values) {
+    public function col_fullname($values) {
         $userurl = new moodle_url('/user/profile.php', ['id' => $values->id]);
         return '<a href="' . $userurl . '">' . s(fullname($values)) . ' (' . s($values->username) . ')</a>';
     }
