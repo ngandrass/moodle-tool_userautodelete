@@ -6,6 +6,7 @@
 - Fix sorting errors on dry-run page for user account status column
 - Fix sorting errors on action logs page for workflow and step column
 - Fix workflow statistics calculation query compatibility with Microsoft SQL Server
+- Improve settings descriptions of the role assignment filter
 - Escape cohort ID numbers in cohort filter and action labels
 - Escape custom profile field names in profile field filter and action settings
 
