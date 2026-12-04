@@ -61,7 +61,7 @@ if ($action) {
     switch ($action) {
         case 'edit':
             if ($workflow->active) {
-                throw new moodle_exception('cannot_edit_active_workflow', 'tool_userautodelete');
+                throw new moodle_exception('can_not_edit_active_workflow', 'tool_userautodelete');
             }
             $isediting = true;
             break;

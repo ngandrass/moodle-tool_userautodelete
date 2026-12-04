@@ -61,7 +61,7 @@ if ($action == 'add') {
 
     $step = step::get_by_id($stepid);
     if ($step->workflow->active) {
-        throw new moodle_exception('cannot_edit_active_workflow', 'tool_userautodelete');
+        throw new moodle_exception('can_not_edit_active_workflow', 'tool_userautodelete');
     }
 
     userdeletefilter::create_instance(
@@ -73,7 +73,7 @@ if ($action == 'add') {
 
     $filter = userdeletefilter::get_instance_by_id($filterid);
     if ($filter->get_step()->workflow->active) {
-        throw new moodle_exception('cannot_edit_active_workflow', 'tool_userautodelete');
+        throw new moodle_exception('can_not_edit_active_workflow', 'tool_userautodelete');
     }
 
     $filter->delete();
