@@ -98,6 +98,8 @@ class log_table extends \table_sql {
         );
 
         $this->sortable(true, 'timestamp', SORT_DESC);
+        $this->no_sorting('workflow');
+        $this->no_sorting('step');
         $this->collapsible(false);
     }
 

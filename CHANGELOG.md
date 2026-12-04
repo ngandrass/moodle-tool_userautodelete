@@ -2,8 +2,9 @@
 
 ## Version X.Y.Z (YYYYMMDDNN)
 
-- Fix sorting errors on dry-run page for user account status column
 - Make users on dry-run table sortable by both first and last name
+- Fix sorting errors on dry-run page for user account status column
+- Fix sorting errors on action logs page for workflow and step column
 - Escape cohort ID numbers in cohort filter and action labels
 - Escape custom profile field names in profile field filter and action settings
 
