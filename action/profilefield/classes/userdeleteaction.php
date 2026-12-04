@@ -260,7 +260,7 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
         ];
 
         foreach (profile_get_custom_fields() as $customfield) {
-            $fields[self::PREFIX_CUSTOM . $customfield->shortname] = $customfield->name;
+            $fields[self::PREFIX_CUSTOM . $customfield->shortname] = format_string($customfield->name, true);
         }
 
         return $fields;

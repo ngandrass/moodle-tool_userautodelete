@@ -51,7 +51,8 @@ class instance_setting_descriptor {
      * key represents the data that will be stored and the value the title of the
      * option when displaying in the UI. Required for select and non-AJAX autocomplete
      * elements. Required (non-empty) for readonly autocomplete elements, unless both
-     * $ajax and $choicesresolver are provided.
+     * $ajax and $choicesresolver are provided. Labels must already be HTML-safe
+     * (e.g., escaped via s() or format_string()), since they are rendered unescaped.
      * @param bool $serialize If true, the value will be serialized before storing.
      * This is required when working with complex structures, e.g., arrays
      * @param bool $readonly If true, the value can not be changed by the user
@@ -65,6 +66,8 @@ class instance_setting_descriptor {
      * already-selected values to avoid a full table scan. Signature:
      * fn(array $selectedValues): array<int|string, string>. Requires $ajax to be
      * set. Also used to display selected values when the form is in readonly mode.
+     * Returned labels must already be HTML-safe (e.g., escaped via s() or
+     * format_string()), since they are rendered unescaped.
      * @throws \coding_exception If the provided combination of arguments violates
      * the descriptor contract.
      */
@@ -83,7 +86,8 @@ class instance_setting_descriptor {
         public readonly mixed $default = null,
         /** @var null|array List of valid choices as key-value pairs where the
          * key represents the data that will be stored and the value the title
-         * of the option when displaying in the UI */
+         * of the option when displaying in the UI. Labels must already be
+         * HTML-safe, since they are rendered unescaped. */
         public readonly ?array $choices = null,
         /** @var bool If true, the value will be serialized before storing. This
          * is required when working with complex structures, e.g., arrays */
@@ -99,7 +103,8 @@ class instance_setting_descriptor {
         public readonly ?string $ajax = null,
         /** @var \Closure|null Resolves display labels for already-selected values.
          * Signature: fn(array $selectedValues): array<int|string, string>.
-         * Requires $ajax to be set; never called otherwise. */
+         * Requires $ajax to be set; never called otherwise. Returned labels
+         * must already be HTML-safe, since they are rendered unescaped. */
         public readonly ?\Closure $choicesresolver = null,
     ) {
         // AJAX is only meaningful for autocomplete elements.

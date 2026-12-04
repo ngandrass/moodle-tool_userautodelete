@@ -501,6 +501,57 @@ final class subplugin_instance_settings_form_test extends \advanced_testcase {
     }
 
     /**
+     * Tests that HTML markup in a cohort idnumber is escaped when the cohort
+     * filter settings form is rendered in readonly and edit mode.
+     *
+     * @covers \tool_userautodelete\form\subplugin_instance_settings_form
+     * @dataProvider provide_readonly_flag
+     *
+     * @param bool $readonly If true, the form is rendered in readonly mode.
+     * @return void
+     * @throws \dml_exception
+     * @throws \moodle_exception
+     */
+    public function test_cohort_idnumber_is_escaped_in_rendered_form(bool $readonly): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $cohort = $this->getDataGenerator()->create_cohort([
+            'name' => 'Evil Group',
+            'idnumber' => '<img src=x onerror=alert(1)>',
+            'contextid' => context_system::instance()->id,
+        ]);
+        $workflow = workflow::create('Workflow', 'Description');
+        $step = step::create(workflow: $workflow, title: 'Step 1', description: '');
+        $filter = userdeletefilter::create_instance($step, 'cohort', ['cohortids' => [(int) $cohort->id]]);
+        $this->get_generator()->prepare_form_environment('/admin/tool/userautodelete/managefilter.php', [
+            'instanceid' => $filter->id,
+            'instancetype' => 'filter',
+            'readonly' => (int) $readonly,
+            'returnurl' => '/admin/tool/userautodelete/workflow.php?id=' . $workflow->id,
+        ]);
+
+        $form = new subplugin_instance_settings_form();
+        $form->set_data_for_dynamic_submission();
+        $html = $form->render();
+
+        $this->assertStringNotContainsString('<img src=x', $html, 'Rendered form must not contain raw idnumber markup');
+        $this->assertStringContainsString('&lt;img src=x', $html, 'Rendered form must contain the escaped idnumber');
+    }
+
+    /**
+     * Provides data for readonly / edit mode form rendering tests.
+     *
+     * @return array<string, array<bool>> Data sets for the test.
+     */
+    public static function provide_readonly_flag(): array {
+        return [
+            'readonly mode' => [true],
+            'edit mode' => [false],
+        ];
+    }
+
+    /**
      * Tests that set_data_for_dynamic_submission() rehydrates editor defaults.
      *
      * @covers \tool_userautodelete\form\subplugin_instance_settings_form

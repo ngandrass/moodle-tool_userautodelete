@@ -365,7 +365,7 @@ class userdeletefilter extends \tool_userautodelete\userdeletefilter {
 
         // Custom profile fields.
         foreach (profile_get_custom_fields() as $customfield) {
-            $fields[self::PREFIX_CUSTOM . $customfield->shortname] = $customfield->name;
+            $fields[self::PREFIX_CUSTOM . $customfield->shortname] = format_string($customfield->name, true);
         }
 
         return $fields;
