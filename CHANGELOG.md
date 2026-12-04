@@ -1,6 +1,6 @@
 # Changelog
 
-## Version X.Y.Z (YYYYMMDDNN)
+## Version 2.6.1 (2026120400)
 
 - Make users on dry-run table sortable by both first and last name
 - Fix sorting errors on dry-run page for user account status column
