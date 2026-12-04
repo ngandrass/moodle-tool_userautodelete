@@ -26,6 +26,7 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['negative_thresholdsec'] = 'Der Schwellenwert muss größer als null sein.';
 $string['pluginname'] = 'Letzter Zugriff';
 $string['privacy:metadata'] = 'Dieses Plugin speichert keine personenbezogenen Daten.';
 $string['setting_thresholdsec'] = 'Schwellenwert';

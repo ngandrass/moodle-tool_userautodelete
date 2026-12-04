@@ -26,6 +26,7 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['negative_delaysec'] = 'The delay must be greater than zero.';
 $string['pluginname'] = 'Delay';
 $string['privacy:metadata'] = 'This plugin does not store any personal data.';
 $string['setting_delaysec'] = 'Delay';

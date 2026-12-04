@@ -104,3 +104,4 @@ $string['setting_subject_help'] = 'Betreff der E-Mail, die an den Benutzer gesen
 <li><code>{{urls.profile}}</code> - URL zum Profil des Benutzers</li>
 <li><code>{{urls.support}}</code> - URL zum Kontakt des Website-Supports</li>
 </ul>';
+$string['subject_or_message_empty'] = 'Betreff und Nachricht der E-Mail dürfen nicht leer sein.';

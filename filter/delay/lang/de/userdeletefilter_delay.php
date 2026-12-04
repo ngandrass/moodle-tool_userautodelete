@@ -26,6 +26,7 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['negative_delaysec'] = 'Die Verzögerung muss größer als null sein.';
 $string['pluginname'] = 'Verzögerung';
 $string['privacy:metadata'] = 'Dieses Plugin speichert keine personenbezogenen Daten.';
 $string['setting_delaysec'] = 'Verzögerung';

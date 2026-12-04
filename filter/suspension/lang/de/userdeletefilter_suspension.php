@@ -26,6 +26,7 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['missing_suspended_setting'] = 'Die Einstellung für den Sperrungsstatus ist nicht gesetzt.';
 $string['pluginname'] = 'Sperrungs­status';
 $string['privacy:metadata'] = 'Dieses Plugin speichert keine personenbezogenen Daten.';
 $string['setting_suspended'] = 'Sperrungs­status';

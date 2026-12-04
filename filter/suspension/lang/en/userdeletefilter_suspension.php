@@ -26,6 +26,7 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['missing_suspended_setting'] = 'The suspension state setting is not set.';
 $string['pluginname'] = 'Suspension state';
 $string['privacy:metadata'] = 'This plugin does not store any personal data.';
 $string['setting_suspended'] = 'Suspension state';

@@ -26,6 +26,7 @@
 // phpcs:ignore
 defined('MOODLE_INTERNAL') || die(); // @codeCoverageIgnore
 
+$string['negative_thresholdsec'] = 'The threshold must be greater than zero.';
 $string['pluginname'] = 'Last access';
 $string['privacy:metadata'] = 'This plugin does not store any personal data.';
 $string['setting_thresholdsec'] = 'Threshold';

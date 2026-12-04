@@ -104,3 +104,4 @@ $string['setting_subject_help'] = 'Subject of the email that will be sent to the
 <li><code>{{urls.profile}}</code> – Target user profile URL</li>
 <li><code>{{urls.support}}</code> – Contact site support URL</li>
 </ul>';
+$string['subject_or_message_empty'] = 'The email subject and message must not be empty.';
