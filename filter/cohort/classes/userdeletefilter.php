@@ -250,7 +250,7 @@ class userdeletefilter extends \tool_userautodelete\userdeletefilter {
         $label = format_string($name, true);
 
         if (!empty($idnumber)) {
-            $label .= ' [' . $idnumber . ']';
+            $label .= ' [' . s($idnumber) . ']';
         }
 
         $label .= ' (#' . $id . ')';

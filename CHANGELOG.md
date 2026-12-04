@@ -4,6 +4,7 @@
 
 - Fix sorting errors on dry-run page for user account status column
 - Make users on dry-run table sortable by both first and last name
+- Escape cohort ID numbers in cohort filter and action labels
 
 
 ## Version 2.6.0 (2026112800)

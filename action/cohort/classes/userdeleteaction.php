@@ -251,7 +251,7 @@ class userdeleteaction extends \tool_userautodelete\userdeleteaction {
         $label = format_string($name, true);
 
         if (!empty($idnumber)) {
-            $label .= ' [' . $idnumber . ']';
+            $label .= ' [' . s($idnumber) . ']';
         }
 
         $label .= ' (#' . $id . ')';
